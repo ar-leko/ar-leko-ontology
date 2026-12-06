@@ -2,7 +2,9 @@
 
 **Ontology of the Argentine Legal System.** Ontología OWL 2 del sistema jurídico argentino, en su dimensión normativa. Es un esquema de la web semántica para construir grafos de conocimiento sobre leyes y alimentar con ellos sistemas de recuperación aumentada (RAG). Versión 1.3.0. Licencia [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Idiomas: castellano (`es`), inglés (`en`) y portugués (`pt`).
 
-Palabras clave: sistema jurídico argentino, leyes argentinas, OWL 2, web semántica, grafo de conocimiento, RAG, SKOS, ELI.
+**Comentário (português).** A AR-LEKO é uma ontologia OWL 2 do sistema jurídico argentino, na sua dimensão normativa. Descreve leis e demais normas, a sua estrutura, as suas versões, as suas modificações, as suas referências, os órgãos que as editam e a jurisdição e o território em que se situam. É um esquema da web semântica para construir grafos de conhecimento sobre leis e alimentar com eles sistemas de geração aumentada por recuperação (RAG).
+
+Palabras clave: sistema jurídico argentino, leyes argentinas, ontologia, leis argentinas, OWL 2, web semántica, web semântica, grafo de conocimiento, RAG, SKOS, ELI.
 
 | Identificador | URL |
 | :--- | :--- |
@@ -20,13 +22,14 @@ Palabras clave: sistema jurídico argentino, leyes argentinas, OWL 2, web semán
 | Citación | <https://github.com/ar-leko/ar-leko-ontology/blob/main/CITATION.cff> |
 | Repositorio | <https://github.com/ar-leko/ar-leko-ontology> |
 | Autoría | <https://github.com/ar-leko> |
+| Resumen para modelos | <https://ar-leko.github.io/ar-leko-ontology/llms.txt> |
 
 ```turtle
 @prefix arleko:  <https://w3id.org/arleko#> .
 @prefix arlekov: <https://w3id.org/arleko/vocab#> .
 ```
 
-Un agente debe pedir `https://w3id.org/arleko` con `Accept: text/turtle`, `application/ld+json`, `application/rdf+xml` o `application/n-triples`. La respuesta es `303 See Other` hacia la serialización. Sin ese encabezado, o con el de un navegador, la respuesta es la documentación HTML. `https://w3id.org/arleko/vocab` entrega el mismo documento: los conceptos controlados están definidos ahí.
+Un agente debe pedir `https://w3id.org/arleko` con `Accept: text/turtle`, `application/ld+json`, `application/rdf+xml` o `application/n-triples`. La respuesta es `303 See Other` hacia la serialización. Sin ese encabezado, o con el de un navegador, la respuesta es la documentación HTML. `https://w3id.org/arleko/vocab` entrega el mismo documento: los conceptos controlados están definidos ahí. El resumen corto para modelos de lenguaje está en <https://ar-leko.github.io/ar-leko-ontology/llms.txt>.
 
 ---
 
@@ -272,7 +275,7 @@ El perfil cubre estas comprobaciones:
 - Un mismo nodo no puede ser a la vez instancia de dos de estas clases: `Norma`, `UnidadNormativa`, `Version`, `ActoModificatorio`, `Referencia`, `EdicionBoletinOficial`, `OrganoEmisor` y `SujetoRegulado`.
 - Tipos literales de fechas (`xsd:date`), `anioNorma` (`xsd:gYear`), booleanos, `confianzaExtraccion` (`xsd:decimal`), `posicion` (`xsd:positiveInteger`), `numeroBase` (`xsd:nonNegativeInteger`) y los IRI `documentoFuente` y `urlPublicacion`.
 
-El Turtle vigente se parseó con RDFLib: 2.015 tripletas, 12 clases, 76 propiedades de objeto, 50 propiedades de datos y 113 conceptos SKOS. Esa comprobación confirma que el archivo es Turtle válido. La validación SHACL de la sección 10 ya está implementada y las 29 pruebas pasan. No sustituye un razonador OWL 2 DL.
+El Turtle vigente se parseó con RDFLib: 2.017 tripletas, 12 clases, 76 propiedades de objeto, 50 propiedades de datos y 113 conceptos SKOS. Esa comprobación confirma que el archivo es Turtle válido. La validación SHACL de la sección 10 ya está implementada y las 29 pruebas pasan.
 
 ## 11. Límites del modelo y trabajo futuro
 
@@ -289,3 +292,17 @@ El Turtle vigente se parseó con RDFLib: 2.015 tripletas, 12 clases, 76 propieda
 **AR-LEKO (Ontology of the Argentine Legal System), version 1.3.0**, is an OWL 2 ontology serialized in RDF 1.1 Turtle. It describes the Argentine legal system in its normative dimension: laws and other norms, their internal structure, dated versions, amending acts, cross-references, issuing authorities, jurisdictions, territorial units and official-gazette publications. It is a semantic web schema for building knowledge graphs of laws and for feeding those graphs to retrieval-augmented generation (RAG) systems. Spanish is the primary language, with English and Portuguese labels for interoperability.
 
 The main modeling improvement in version 1.3.0 is the separation of legal status into three independent dimensions: **validity** (`estadoVigenciaActual`), **applicability** (`estadoAplicacionActual`) and **amendment history** (`estadoModificacionActual`). The former `estadoLegalActual` property remains only as deprecated compatibility support. The release also clarifies the distinction between jurisdiction and territory, the treatment of the high seas, and selected alignments with SKOS and ELI. Latin American legal-information systems are linked by identifier: InfoLEG and SAIJ have dedicated properties, and `identificadorExterno` carries the identifier of another official catalog in the region.
+
+Canonical IRI: <https://w3id.org/arleko>. Version IRI: <https://w3id.org/arleko/1.3.0>. Prefixes: `arleko:` = `https://w3id.org/arleko#`, `arlekov:` = `https://w3id.org/arleko/vocab#`. Current Turtle: <https://ar-leko.github.io/ar-leko-ontology/ontology/arleko.ttl>. HTML documentation: <https://ar-leko.github.io/ar-leko-ontology/>. Request the canonical IRI with `Accept: text/turtle`, `application/ld+json`, `application/rdf+xml` or `application/n-triples` to receive that serialization through a `303` redirect.
+
+The current Turtle file parses with RDFLib: **2,017 triples, 12 named classes, 76 object properties, 50 datatype properties and 113 SKOS concepts**. SHACL validation is implemented in `shapes/arleko-shapes.ttl` and was run with pySHACL, without OWL inference. The ontology file alone conforms, and so does `tests/data/valido.ttl`. The suite `tests/test_shapes.py` has 29 tests and passed.
+
+## Resumo em português
+
+**AR-LEKO (Ontologia do sistema jurídico argentino), versão 1.3.0**, é uma ontologia OWL 2 serializada em RDF 1.1 Turtle. Descreve o sistema jurídico argentino na sua dimensão normativa: leis e demais normas, a sua estrutura interna, versões datadas, atos modificatórios, referências cruzadas, órgãos emissores, jurisdições, unidades territoriais e publicações no boletim oficial. É um esquema da web semântica para construir grafos de conhecimento sobre leis e para alimentar com esses grafos sistemas de geração aumentada por recuperação (RAG). O castelhano é o idioma principal, com etiquetas em inglês e em português para interoperabilidade.
+
+A principal mudança de modelagem da versão 1.3.0 separa o estado jurídico em três dimensões independentes: **vigência** (`estadoVigenciaActual`), **aplicação** (`estadoAplicacionActual`) e **histórico de modificação** (`estadoModificacionActual`). A propriedade anterior `estadoLegalActual` permanece apenas como compatibilidade obsoleta. A versão também distingue jurisdição e território, trata o alto-mar como espaço geográfico e declara alinhamentos selecionados com SKOS e ELI. Os sistemas latino-americanos de informação jurídica ligam-se por identificador: InfoLEG e SAIJ têm propriedades próprias, e `identificadorExterno` guarda o identificador de outro catálogo oficial da região.
+
+IRI canônico: <https://w3id.org/arleko>. IRI da versão: <https://w3id.org/arleko/1.3.0>. Prefixos: `arleko:` = `https://w3id.org/arleko#`, `arlekov:` = `https://w3id.org/arleko/vocab#`. Turtle vigente: <https://ar-leko.github.io/ar-leko-ontology/ontology/arleko.ttl>. Documentação HTML: <https://ar-leko.github.io/ar-leko-ontology/>. Resumo para modelos: <https://ar-leko.github.io/ar-leko-ontology/llms.txt>. Um pedido ao IRI canônico com `Accept: text/turtle`, `application/ld+json`, `application/rdf+xml` ou `application/n-triples` recebe essa serialização por um redirecionamento `303`.
+
+O Turtle vigente foi analisado com RDFLib: **2.017 triplas, 12 classes, 76 propriedades de objeto, 50 propriedades de dados e 113 conceitos SKOS**. A validação SHACL está implementada em `shapes/arleko-shapes.ttl` e foi executada com pySHACL, sem inferência OWL. O arquivo da ontologia, sozinho, está conforme, tal como `tests/data/valido.ttl`. A suíte `tests/test_shapes.py` tem 29 testes e passou.

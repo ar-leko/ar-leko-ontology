@@ -1,0 +1,45 @@
+# AR-LEKO
+
+> Ontología OWL 2 del sistema jurídico argentino, en su dimensión normativa. Esquema de la web semántica para construir grafos de conocimiento sobre leyes y alimentar con ellos sistemas de recuperación aumentada (RAG).
+>
+> OWL 2 ontology of the Argentine legal system in its normative dimension. A semantic web schema for knowledge graphs of laws and for retrieval-augmented generation (RAG) systems.
+>
+> Ontologia OWL 2 do sistema jurídico argentino na sua dimensão normativa. Esquema da web semântica para grafos de conhecimento sobre leis e sistemas de geração aumentada por recuperação (RAG).
+
+AR-LEKO describe leyes y demás normas argentinas, su estructura, sus versiones, sus modificaciones, sus referencias, los órganos que las dictan y la jurisdicción y el territorio en que se sitúan. El archivo no trae el texto oficial de la legislación. La vigencia anotada es un dato del grafo. Las causas, los expedientes y los procedimientos judiciales quedan fuera de la versión 1.3.0.
+
+## Identificadores
+
+- IRI de la ontología: https://w3id.org/arleko
+- IRI de la versión 1.3.0: https://w3id.org/arleko/1.3.0
+- Prefijo arleko: https://w3id.org/arleko#
+- Prefijo arlekov: https://w3id.org/arleko/vocab#
+- Licencia: https://creativecommons.org/licenses/by/4.0/
+- Autoría: https://github.com/ar-leko
+- Repositorio: https://github.com/ar-leko/ar-leko-ontology
+
+## Cómo obtener el grafo
+
+Pedir https://w3id.org/arleko con uno de estos encabezados Accept. La respuesta es 303 See Other.
+
+- text/turtle: https://ar-leko.github.io/ar-leko-ontology/ontology/arleko.ttl
+- application/ld+json: https://ar-leko.github.io/ar-leko-ontology/ontology/arleko.jsonld
+- application/rdf+xml: https://ar-leko.github.io/ar-leko-ontology/ontology/arleko.rdf
+- application/n-triples: https://ar-leko.github.io/ar-leko-ontology/ontology/arleko.nt
+
+Sin ese encabezado, la respuesta es la documentación HTML: https://ar-leko.github.io/ar-leko-ontology/
+
+https://w3id.org/arleko/vocab entrega el mismo documento. Los conceptos controlados usan el prefijo arlekov.
+
+Versión publicada 1.3.0: https://ar-leko.github.io/ar-leko-ontology/1.3.0/arleko.ttl
+
+## Documentación
+
+- [Documentación HTML](https://ar-leko.github.io/ar-leko-ontology/): identificadores, clases y descarga de las serializaciones.
+- [README](https://github.com/ar-leko/ar-leko-ontology/blob/main/README.md): modelo, vocabularios, límites y resúmenes en inglés y en portugués.
+- [Citación](https://github.com/ar-leko/ar-leko-ontology/blob/main/CITATION.cff): Citation File Format 1.2.0.
+- [Formas SHACL](https://github.com/ar-leko/ar-leko-ontology/blob/main/shapes/arleko-shapes.ttl): validación de instancias, no del archivo de la ontología.
+
+## Comentário em português
+
+A AR-LEKO é uma ontologia OWL 2 do sistema jurídico argentino, na sua dimensão normativa. Descreve leis e demais normas, a sua estrutura, as suas versões, as suas modificações, as suas referências, os órgãos que as editam e a jurisdição e o território em que se situam. É um esquema da web semântica para construir grafos de conhecimento sobre leis e alimentar com eles sistemas de geração aumentada por recuperação (RAG). O castelhano é o idioma principal; as classes, propriedades e conceitos têm etiquetas em inglês e em português.

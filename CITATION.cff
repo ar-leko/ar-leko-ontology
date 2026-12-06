@@ -25,4 +25,7 @@ keywords:
   - SKOS
   - ELI
   - Argentina
-abstract: "Ontología OWL 2 del sistema jurídico argentino en su dimensión normativa. Esquema de la web semántica para construir grafos de conocimiento sobre leyes y alimentar con ellos sistemas de recuperación aumentada (RAG)."
+  - sistema jurídico argentino
+  - leis argentinas
+  - ontologia
+abstract: "Ontología OWL 2 del sistema jurídico argentino en su dimensión normativa. Esquema de la web semántica para construir grafos de conocimiento sobre leyes y alimentar con ellos sistemas de recuperación aumentada (RAG). Ontologia OWL 2 do sistema jurídico argentino na sua dimensão normativa, para grafos de conhecimento sobre leis e sistemas de geração aumentada por recuperação (RAG)."
