@@ -1,0 +1,88 @@
+@prefix arleko: <https://w3id.org/arleko#> .
+@prefix arlekov: <https://w3id.org/arleko/vocab#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix ex: <https://example.org/arleko-test#> .
+
+ex:nacion a arleko:Jurisdiccion ;
+    arleko:nivelJurisdiccion arlekov:NivelJurisdiccion-Nacional .
+
+ex:ley a arleko:Norma ;
+    arleko:tipoNorma arlekov:TipoNorma-Ley ;
+    arleko:jurisdiccion ex:nacion ;
+    arleko:modoPromulgacion arlekov:ModoPromulgacion-Expresa ;
+    arleko:estadoVigenciaActual arlekov:EstadoLegal-Vigente ;
+    arleko:estadoAplicacionActual arlekov:EstadoAplicacion-Aplicable ;
+    arleko:estadoModificacionActual arlekov:EstadoModificacion-NoModificada ;
+    arleko:estadoVerificacion arlekov:EstadoVerificacion-FuenteOficial ;
+    arleko:anioNorma "2020"^^xsd:gYear ;
+    arleko:fechaSancion "2020-01-01"^^xsd:date ;
+    arleko:fechaPromulgada "2020-01-02"^^xsd:date ;
+    arleko:fechaPublicacion "2020-01-03"^^xsd:date ;
+    arleko:esTratadoDDHH false ;
+    arleko:urlPublicacion "https://example.org/ley"^^xsd:anyURI ;
+    arleko:tieneUnidad ex:art1 ;
+    arleko:tieneHijo ex:art1 ;
+    arleko:tieneVersion ex:ley-v1 .
+
+ex:ley-v1 a arleko:Version ;
+    arleko:esVersionDe ex:ley ;
+    arleko:tipoVersion arlekov:TipoVersion-Original ;
+    arleko:fechaDesde "2020-01-03"^^xsd:date ;
+    arleko:fechaHasta "2021-01-01"^^xsd:date ;
+    arleko:posicion "1"^^xsd:positiveInteger ;
+    arleko:numeroBase "1"^^xsd:nonNegativeInteger ;
+    arleko:documentoFuente "https://example.org/ley.txt"^^xsd:anyURI ;
+    arleko:esTextoOrdenado false .
+
+ex:art1 a arleko:UnidadNormativa ;
+    arleko:esHijoDe ex:ley ;
+    arleko:perteneceANorma ex:ley ;
+    arleko:tipoNivel arlekov:Nivel-Articulo ;
+    arleko:tieneVersion ex:art1-v1, ex:art1-v2 .
+
+ex:art1-v1 a arleko:Version ;
+    arleko:esVersionDe ex:art1 ;
+    arleko:tipoVersion arlekov:TipoVersion-Original ;
+    arleko:fechaDesde "2020-01-03"^^xsd:date ;
+    arleko:fechaHasta "2020-06-01"^^xsd:date ;
+    arleko:versionSiguiente ex:art1-v2 .
+
+ex:art1-v2 a arleko:Version ;
+    arleko:esVersionDe ex:art1 ;
+    arleko:tipoVersion arlekov:TipoVersion-Modificada ;
+    arleko:fechaDesde "2020-06-01"^^xsd:date ;
+    arleko:fechaHasta "2021-01-01"^^xsd:date ;
+    arleko:versionAnterior ex:art1-v1 .
+
+ex:ley2 a arleko:Norma ;
+    arleko:tipoNorma arlekov:TipoNorma-Decreto ;
+    arleko:jurisdiccion ex:nacion ;
+    arleko:tieneVersion ex:ley2-v1 ;
+    arleko:realizaActo ex:acto ;
+    arleko:objetoDeReferencia ex:ref .
+
+ex:ley2-v1 a arleko:Version ;
+    arleko:esVersionDe ex:ley2 ;
+    arleko:fechaDesde "2020-06-01"^^xsd:date .
+
+ex:acto a arleko:ActoModificatorio ;
+    arleko:obraActuante ex:ley2 ;
+    arleko:obraDestino ex:art1 ;
+    arleko:tipoModificacion arlekov:TipoModificacion-Sustitucion ;
+    arleko:produceVersion ex:art1-v2 ;
+    arleko:vigenteDesde "2020-06-01"^^xsd:date ;
+    arleko:confianzaExtraccion 0.9 .
+
+ex:art1 arleko:afectadaPorActo ex:acto ;
+    arleko:tieneReferencia ex:ref .
+
+ex:art1-v2 arleko:creadaPorActo ex:acto .
+
+ex:ref a arleko:Referencia ;
+    arleko:fuenteReferencia ex:art1 ;
+    arleko:tipoReferencia arlekov:TipoReferencia-Cita ;
+    arleko:modoReferencia arlekov:ModoReferencia-Dinamica ;
+    arleko:estaResuelta true ;
+    arleko:destinoReferencia ex:ley2 ;
+    arleko:versionFuenteReferencia ex:art1-v2 ;
+    arleko:versionDestinoReferencia ex:ley2-v1 .
