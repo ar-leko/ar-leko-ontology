@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://ar-leko.github.io/ar-leko-ontology/</loc>
+    <lastmod>2026-12-06</lastmod>
+  </url>
+  <url>
+    <loc>https://ar-leko.github.io/ar-leko-ontology/llms.txt</loc>
+    <lastmod>2026-12-06</lastmod>
+  </url>
+  <url>
+    <loc>https://ar-leko.github.io/ar-leko-ontology/ontology/arleko.ttl</loc>
+    <lastmod>2026-12-06</lastmod>
+  </url>
+  <url>
+    <loc>https://ar-leko.github.io/ar-leko-ontology/ontology/arleko.jsonld</loc>
+    <lastmod>2026-12-06</lastmod>
+  </url>
+  <url>
+    <loc>https://ar-leko.github.io/ar-leko-ontology/ontology/arleko.rdf</loc>
+    <lastmod>2026-12-06</lastmod>
+  </url>
+  <url>
+    <loc>https://ar-leko.github.io/ar-leko-ontology/ontology/arleko.nt</loc>
+    <lastmod>2026-12-06</lastmod>
+  </url>
+  <url>
+    <loc>https://ar-leko.github.io/ar-leko-ontology/1.3.0/</loc>
+    <lastmod>2026-12-06</lastmod>
+  </url>
+</urlset>

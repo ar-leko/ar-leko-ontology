@@ -29,6 +29,7 @@
     dcterms:title "AR-LEKO - Ontologia do sistema jurídico argentino"@pt ;
     dcterms:description "Ontología OWL 2 del sistema jurídico argentino en su dimensión normativa. Relaciona las leyes y demás normas con su estructura, sus versiones, sus modificaciones, sus referencias, los órganos que las dictan y la jurisdicción y el territorio en que se sitúan. Es un esquema de la web semántica para construir grafos de conocimiento sobre leyes y alimentar con ellos sistemas de recuperación aumentada (RAG)."@es ;
     dcterms:description "OWL 2 ontology of the Argentine legal system in its normative dimension. It relates laws and other norms to their structure, versions, amendments, cross-references, issuing authorities, and the jurisdiction and territory in which they sit. It is a semantic web schema for building knowledge graphs of laws and for feeding those graphs to retrieval-augmented generation (RAG) systems."@en ;
+    dcterms:description "Ontologia OWL 2 do sistema jurídico argentino na sua dimensão normativa. Relaciona as leis e as demais normas com a sua estrutura, as suas versões, as suas modificações, as suas referências, os órgãos que as editam e a jurisdição e o território em que se situam. É um esquema da web semântica para construir grafos de conhecimento sobre leis e alimentar com eles sistemas de geração aumentada por recuperação (RAG)."@pt ;
     dcterms:created "2026-11-20"^^xsd:date ;
     dcterms:modified "2026-11-20"^^xsd:date ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;

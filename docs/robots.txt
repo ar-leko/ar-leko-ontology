@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ar-leko.github.io/ar-leko-ontology/sitemap.xml
