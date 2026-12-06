@@ -3,13 +3,52 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AR-LEKO — Ontología del Conocimiento Jurídico Argentino</title>
-  <meta name="description" content="AR-LEKO es una ontología OWL 2 para representar normas jurídicas argentinas como datos enlazados.">
+  <title>AR-LEKO — Ontología del sistema jurídico argentino</title>
+  <meta name="description" content="Ontología OWL 2 del sistema jurídico argentino. Esquema de la web semántica para grafos de conocimiento sobre leyes y sistemas de recuperación aumentada (RAG).">
+  <meta name="author" content="ar-leko">
+  <meta name="keywords" content="AR-LEKO, sistema jurídico argentino, leyes argentinas, OWL 2, web semántica, grafo de conocimiento, RAG, SKOS, ELI">
+  <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://w3id.org/arleko">
-  <link rel="alternate" type="text/turtle" href="ontology/arleko.ttl" title="AR-LEKO en Turtle">
-  <link rel="alternate" type="application/rdf+xml" href="ontology/arleko.rdf" title="AR-LEKO en RDF/XML">
-  <link rel="alternate" type="application/ld+json" href="ontology/arleko.jsonld" title="AR-LEKO en JSON-LD">
-  <link rel="alternate" type="application/n-triples" href="ontology/arleko.nt" title="AR-LEKO en N-Triples">
+  <link rel="license" href="https://creativecommons.org/licenses/by/4.0/">
+  <link rel="author" href="https://github.com/ar-leko">
+  <link rel="alternate" type="text/turtle" href="https://ar-leko.github.io/ar-leko-ontology/ontology/arleko.ttl" title="AR-LEKO en Turtle">
+  <link rel="alternate" type="application/rdf+xml" href="https://ar-leko.github.io/ar-leko-ontology/ontology/arleko.rdf" title="AR-LEKO en RDF/XML">
+  <link rel="alternate" type="application/ld+json" href="https://ar-leko.github.io/ar-leko-ontology/ontology/arleko.jsonld" title="AR-LEKO en JSON-LD">
+  <link rel="alternate" type="application/n-triples" href="https://ar-leko.github.io/ar-leko-ontology/ontology/arleko.nt" title="AR-LEKO en N-Triples">
+  <meta property="og:title" content="AR-LEKO — Ontología del sistema jurídico argentino">
+  <meta property="og:description" content="Esquema OWL 2 del sistema jurídico argentino para grafos de leyes y sistemas RAG. IRI: https://w3id.org/arleko">
+  <meta property="og:url" content="https://w3id.org/arleko">
+  <meta property="og:type" content="website">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": ["Dataset", "SoftwareSourceCode"],
+    "@id": "https://w3id.org/arleko",
+    "name": "AR-LEKO — Ontología del sistema jurídico argentino",
+    "alternateName": ["Ontology of the Argentine Legal System", "Ontologia do sistema jurídico argentino"],
+    "description": "Ontología OWL 2 del sistema jurídico argentino en su dimensión normativa. Relaciona las leyes y demás normas con su estructura, sus versiones, sus modificaciones, sus referencias, los órganos que las dictan y la jurisdicción y el territorio en que se sitúan. Es un esquema de la web semántica para construir grafos de conocimiento sobre leyes y alimentar con ellos sistemas de recuperación aumentada (RAG).",
+    "version": "1.3.0",
+    "url": "https://w3id.org/arleko",
+    "identifier": ["https://w3id.org/arleko", "https://w3id.org/arleko/1.3.0"],
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "creator": {
+      "@type": "Organization",
+      "name": "ar-leko",
+      "url": "https://github.com/ar-leko"
+    },
+    "datePublished": "2026-11-20",
+    "inLanguage": ["es", "en", "pt"],
+    "keywords": ["sistema jurídico argentino", "leyes argentinas", "OWL 2", "web semántica", "grafo de conocimiento", "RAG", "SKOS", "ELI", "Argentine legal system"],
+    "isBasedOn": ["https://www.w3.org/2004/02/skos/core", "http://data.europa.eu/eli/ontology"],
+    "codeRepository": "https://github.com/ar-leko/ar-leko-ontology",
+    "distribution": [
+      {"@type": "DataDownload", "encodingFormat": "text/turtle", "contentUrl": "https://ar-leko.github.io/ar-leko-ontology/ontology/arleko.ttl"},
+      {"@type": "DataDownload", "encodingFormat": "application/ld+json", "contentUrl": "https://ar-leko.github.io/ar-leko-ontology/ontology/arleko.jsonld"},
+      {"@type": "DataDownload", "encodingFormat": "application/rdf+xml", "contentUrl": "https://ar-leko.github.io/ar-leko-ontology/ontology/arleko.rdf"},
+      {"@type": "DataDownload", "encodingFormat": "application/n-triples", "contentUrl": "https://ar-leko.github.io/ar-leko-ontology/ontology/arleko.nt"}
+    ]
+  }
+  </script>
   <style>
     :root {
       color-scheme: light;
@@ -55,11 +94,11 @@
   <header>
     <p class="kicker">Ontología OWL 2 · versión 1.3.0</p>
     <h1>AR-LEKO</h1>
-    <p>Ontología del Conocimiento Jurídico Argentino<br>Argentine Legal Knowledge Ontology</p>
+    <p>Ontología del sistema jurídico argentino<br>Ontology of the Argentine Legal System</p>
   </header>
   <main>
-    <p class="lede">AR-LEKO representa normas jurídicas argentinas como datos enlazados: su identidad, su estructura, sus versiones en el tiempo, sus modificaciones, sus referencias y el contexto institucional y territorial en el que se dictan.</p>
-    <p>Es un modelo conceptual. No contiene un corpus oficial de legislación, no certifica la vigencia de una norma y no sustituye la interpretación jurídica.</p>
+    <p class="lede">AR-LEKO es una ontología del sistema jurídico argentino. Describe las leyes y demás normas, su estructura, sus versiones, sus modificaciones, sus referencias, los órganos que las dictan y la jurisdicción y el territorio en que se sitúan.</p>
+    <p>Es un esquema de la web semántica. Con datos que lo respeten se construyen grafos de conocimiento sobre leyes y se alimentan sistemas de recuperación aumentada (RAG). El archivo no trae el texto oficial de la legislación: la vigencia anotada es un dato del grafo, y la interpretación jurídica queda a cargo de quien aplica el derecho.</p>
 
     <h2>Identificadores</h2>
     <table>

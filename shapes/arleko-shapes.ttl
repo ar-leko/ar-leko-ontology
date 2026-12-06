@@ -1,0 +1,1526 @@
+@prefix sh:     <http://www.w3.org/ns/shacl#> .
+@prefix shape:  <https://w3id.org/arleko/shape#> .
+@prefix arleko: <https://w3id.org/arleko#> .
+@prefix arlekov:<https://w3id.org/arleko/vocab#> .
+@prefix owl:    <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:    <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos:   <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
+
+# Formas para datos de normas, no para el archivo de la ontología.
+# Los vocabularios SKOS tienen que estar en el grafo de datos (el Turtle de
+# la ontología) para que las comprobaciones de esquema puedan ver skos:inScheme.
+#
+# Alcance de esta versión: cardinalidades 1–9, propiedades funcionales,
+# esquemas controlados, intervalos y cadena de versiones, referencias e
+# inversas, clases disjuntas y tipos de datos literales.
+
+# ---------------------------------------------------------------------
+# A. Cardinalidades
+# ---------------------------------------------------------------------
+
+shape:Norma a sh:NodeShape ;
+    sh:targetClass arleko:Norma ;
+    sh:property [
+        sh:path arleko:tipoNorma ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:class skos:Concept ;
+        sh:message "Norma: tipoNorma es obligatorio, único y debe ser un concepto."@es ;
+    ] ;
+    sh:property [
+        sh:path arleko:jurisdiccion ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:class arleko:Jurisdiccion ;
+        sh:message "Norma: jurisdiccion es obligatoria, única y debe ser una Jurisdiccion."@es ;
+    ] .
+
+shape:UnidadNormativa a sh:NodeShape ;
+    sh:targetClass arleko:UnidadNormativa ;
+    sh:property [
+        sh:path arleko:esHijoDe ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:class arleko:ObraJuridica ;
+        sh:message "UnidadNormativa: esHijoDe es obligatorio, único y debe ser una ObraJuridica."@es ;
+    ] ;
+    sh:property [
+        sh:path arleko:perteneceANorma ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:class arleko:Norma ;
+        sh:message "UnidadNormativa: perteneceANorma es obligatorio, único y debe ser una Norma."@es ;
+    ] ;
+    sh:property [
+        sh:path arleko:tipoNivel ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:class skos:Concept ;
+        sh:message "UnidadNormativa: tipoNivel es obligatorio, único y debe ser un concepto."@es ;
+    ] ;
+    sh:property [
+        sh:path arleko:tieneVersion ;
+        sh:minCount 1 ;
+        sh:class arleko:Version ;
+        sh:message "UnidadNormativa: tieneVersion exige al menos una Version."@es ;
+    ] .
+
+shape:Version a sh:NodeShape ;
+    sh:targetClass arleko:Version ;
+    sh:property [
+        sh:path arleko:esVersionDe ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:class arleko:ObraJuridica ;
+        sh:message "Version: esVersionDe es obligatorio, único y debe ser una ObraJuridica."@es ;
+    ] .
+
+shape:ActoModificatorio a sh:NodeShape ;
+    sh:targetClass arleko:ActoModificatorio ;
+    sh:property [
+        sh:path arleko:obraActuante ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:class arleko:ObraJuridica ;
+        sh:message "ActoModificatorio: obraActuante es obligatoria, única y debe ser una ObraJuridica."@es ;
+    ] ;
+    sh:property [
+        sh:path arleko:obraDestino ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:class arleko:ObraJuridica ;
+        sh:message "ActoModificatorio: obraDestino es obligatoria, única y debe ser una ObraJuridica."@es ;
+    ] ;
+    sh:property [
+        sh:path arleko:tipoModificacion ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:class skos:Concept ;
+        sh:message "ActoModificatorio: tipoModificacion es obligatorio, único y debe ser un concepto."@es ;
+    ] .
+
+shape:Referencia a sh:NodeShape ;
+    sh:targetClass arleko:Referencia ;
+    sh:property [
+        sh:path arleko:fuenteReferencia ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:class arleko:ObraJuridica ;
+        sh:message "Referencia: fuenteReferencia es obligatoria, única y debe ser una ObraJuridica."@es ;
+    ] ;
+    sh:property [
+        sh:path arleko:tipoReferencia ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:class skos:Concept ;
+        sh:message "Referencia: tipoReferencia es obligatorio, único y debe ser un concepto."@es ;
+    ] .
+
+# ---------------------------------------------------------------------
+# B. Propiedades funcionales: un solo valor
+# ---------------------------------------------------------------------
+
+shape:Funcional-esHijoDe a sh:NodeShape ;
+    sh:targetSubjectsOf arleko:esHijoDe ;
+    sh:property [
+        sh:path arleko:esHijoDe ;
+        sh:maxCount 1 ;
+        sh:message "esHijoDe admite un solo valor."@es ;
+    ] .
+
+shape:Funcional-perteneceANorma a sh:NodeShape ;
+    sh:targetSubjectsOf arleko:perteneceANorma ;
+    sh:property [
+        sh:path arleko:perteneceANorma ;
+        sh:maxCount 1 ;
+        sh:message "perteneceANorma admite un solo valor."@es ;
+    ] .
+
+shape:Funcional-esVersionDe a sh:NodeShape ;
+    sh:targetSubjectsOf arleko:esVersionDe ;
+    sh:property [
+        sh:path arleko:esVersionDe ;
+        sh:maxCount 1 ;
+        sh:message "esVersionDe admite un solo valor."@es ;
+    ] .
+
+shape:Funcional-versionAnterior a sh:NodeShape ;
+    sh:targetSubjectsOf arleko:versionAnterior ;
+    sh:property [
+        sh:path arleko:versionAnterior ;
+        sh:maxCount 1 ;
+        sh:message "versionAnterior admite un solo valor."@es ;
+    ] .
+
+shape:Funcional-tipoVersion a sh:NodeShape ;
+    sh:targetSubjectsOf arleko:tipoVersion ;
+    sh:property [
+        sh:path arleko:tipoVersion ;
+        sh:maxCount 1 ;
+        sh:message "tipoVersion admite un solo valor."@es ;
+    ] .
+
+shape:Funcional-estadoVigenciaActual a sh:NodeShape ;
+    sh:targetSubjectsOf arleko:estadoVigenciaActual ;
+    sh:property [
+        sh:path arleko:estadoVigenciaActual ;
+        sh:maxCount 1 ;
+        sh:message "estadoVigenciaActual admite un solo valor."@es ;
+    ] .
+
+shape:Funcional-estadoLegalActual a sh:NodeShape ;
+    sh:targetSubjectsOf arleko:estadoLegalActual ;
+    sh:property [
+        sh:path arleko:estadoLegalActual ;
+        sh:maxCount 1 ;
+        sh:message "estadoLegalActual admite un solo valor."@es ;
+    ] .
+
+shape:Funcional-estadoAplicacionActual a sh:NodeShape ;
+    sh:targetSubjectsOf arleko:estadoAplicacionActual ;
+    sh:property [
+        sh:path arleko:estadoAplicacionActual ;
+        sh:maxCount 1 ;
+        sh:message "estadoAplicacionActual admite un solo valor."@es ;
+    ] .
+
+shape:Funcional-estadoModificacionActual a sh:NodeShape ;
+    sh:targetSubjectsOf arleko:estadoModificacionActual ;
+    sh:property [
+        sh:path arleko:estadoModificacionActual ;
+        sh:maxCount 1 ;
+        sh:message "estadoModificacionActual admite un solo valor."@es ;
+    ] .
+
+shape:Funcional-obraActuante a sh:NodeShape ;
+    sh:targetSubjectsOf arleko:obraActuante ;
+    sh:property [
+        sh:path arleko:obraActuante ;
+        sh:maxCount 1 ;
+        sh:message "obraActuante admite un solo valor."@es ;
+    ] .
+
+shape:Funcional-obraDestino a sh:NodeShape ;
+    sh:targetSubjectsOf arleko:obraDestino ;
+    sh:property [
+        sh:path arleko:obraDestino ;
+        sh:maxCount 1 ;
+        sh:message "obraDestino admite un solo valor."@es ;
+    ] .
+
+shape:Funcional-tipoModificacion a sh:NodeShape ;
+    sh:targetSubjectsOf arleko:tipoModificacion ;
+    sh:property [
+        sh:path arleko:tipoModificacion ;
+        sh:maxCount 1 ;
+        sh:message "tipoModificacion admite un solo valor."@es ;
+    ] .
+
+shape:Funcional-creadaPorActo a sh:NodeShape ;
+    sh:targetSubjectsOf arleko:creadaPorActo ;
+    sh:property [
+        sh:path arleko:creadaPorActo ;
+        sh:maxCount 1 ;
+        sh:message "creadaPorActo admite un solo valor."@es ;
+    ] .
+
+shape:Funcional-cerradaPorActo a sh:NodeShape ;
+    sh:targetSubjectsOf arleko:cerradaPorActo ;
+    sh:property [
+        sh:path arleko:cerradaPorActo ;
+        sh:maxCount 1 ;
+        sh:message "cerradaPorActo admite un solo valor."@es ;
+    ] .
+
+shape:Funcional-tipoReferencia a sh:NodeShape ;
+    sh:targetSubjectsOf arleko:tipoReferencia ;
+    sh:property [
+        sh:path arleko:tipoReferencia ;
+        sh:maxCount 1 ;
+        sh:message "tipoReferencia admite un solo valor."@es ;
+    ] .
+
+shape:Funcional-modoReferencia a sh:NodeShape ;
+    sh:targetSubjectsOf arleko:modoReferencia ;
+    sh:property [
+        sh:path arleko:modoReferencia ;
+        sh:maxCount 1 ;
+        sh:message "modoReferencia admite un solo valor."@es ;
+    ] .
+
+shape:Funcional-tipoNorma a sh:NodeShape ;
+    sh:targetSubjectsOf arleko:tipoNorma ;
+    sh:property [
+        sh:path arleko:tipoNorma ;
+        sh:maxCount 1 ;
+        sh:message "tipoNorma admite un solo valor."@es ;
+    ] .
+
+shape:Funcional-tipoNivel a sh:NodeShape ;
+    sh:targetSubjectsOf arleko:tipoNivel ;
+    sh:property [
+        sh:path arleko:tipoNivel ;
+        sh:maxCount 1 ;
+        sh:message "tipoNivel admite un solo valor."@es ;
+    ] .
+
+shape:Funcional-jurisdiccion a sh:NodeShape ;
+    sh:targetSubjectsOf arleko:jurisdiccion ;
+    sh:property [
+        sh:path arleko:jurisdiccion ;
+        sh:maxCount 1 ;
+        sh:message "jurisdiccion admite un solo valor."@es ;
+    ] .
+
+shape:Funcional-jurisdiccionPadre a sh:NodeShape ;
+    sh:targetSubjectsOf arleko:jurisdiccionPadre ;
+    sh:property [
+        sh:path arleko:jurisdiccionPadre ;
+        sh:maxCount 1 ;
+        sh:message "jurisdiccionPadre admite un solo valor."@es ;
+    ] .
+
+shape:Funcional-nivelJurisdiccion a sh:NodeShape ;
+    sh:targetSubjectsOf arleko:nivelJurisdiccion ;
+    sh:property [
+        sh:path arleko:nivelJurisdiccion ;
+        sh:maxCount 1 ;
+        sh:message "nivelJurisdiccion admite un solo valor."@es ;
+    ] .
+
+shape:Funcional-modoPromulgacion a sh:NodeShape ;
+    sh:targetSubjectsOf arleko:modoPromulgacion ;
+    sh:property [
+        sh:path arleko:modoPromulgacion ;
+        sh:maxCount 1 ;
+        sh:message "modoPromulgacion admite un solo valor."@es ;
+    ] .
+
+shape:Funcional-estadoVerificacion a sh:NodeShape ;
+    sh:targetSubjectsOf arleko:estadoVerificacion ;
+    sh:property [
+        sh:path arleko:estadoVerificacion ;
+        sh:maxCount 1 ;
+        sh:message "estadoVerificacion admite un solo valor."@es ;
+    ] .
+
+shape:Funcional-tipoSujeto a sh:NodeShape ;
+    sh:targetSubjectsOf arleko:tipoSujeto ;
+    sh:property [
+        sh:path arleko:tipoSujeto ;
+        sh:maxCount 1 ;
+        sh:message "tipoSujeto admite un solo valor."@es ;
+    ] .
+
+shape:Funcional-tipoOrgano a sh:NodeShape ;
+    sh:targetSubjectsOf arleko:tipoOrgano ;
+    sh:property [
+        sh:path arleko:tipoOrgano ;
+        sh:maxCount 1 ;
+        sh:message "tipoOrgano admite un solo valor."@es ;
+    ] .
+
+shape:Funcional-organismoPadre a sh:NodeShape ;
+    sh:targetSubjectsOf arleko:organismoPadre ;
+    sh:property [
+        sh:path arleko:organismoPadre ;
+        sh:maxCount 1 ;
+        sh:message "organismoPadre admite un solo valor."@es ;
+    ] .
+
+shape:Funcional-predecesorOrgano a sh:NodeShape ;
+    sh:targetSubjectsOf arleko:predecesorOrgano ;
+    sh:property [
+        sh:path arleko:predecesorOrgano ;
+        sh:maxCount 1 ;
+        sh:message "predecesorOrgano admite un solo valor."@es ;
+    ] .
+
+shape:Funcional-alcanceNorma a sh:NodeShape ;
+    sh:targetSubjectsOf arleko:alcanceNorma ;
+    sh:property [
+        sh:path arleko:alcanceNorma ;
+        sh:maxCount 1 ;
+        sh:message "alcanceNorma admite un solo valor."@es ;
+    ] .
+
+shape:Funcional-tipoUnidadTerritorial a sh:NodeShape ;
+    sh:targetSubjectsOf arleko:tipoUnidadTerritorial ;
+    sh:property [
+        sh:path arleko:tipoUnidadTerritorial ;
+        sh:maxCount 1 ;
+        sh:message "tipoUnidadTerritorial admite un solo valor."@es ;
+    ] .
+
+shape:Funcional-unidadTerritorialPadre a sh:NodeShape ;
+    sh:targetSubjectsOf arleko:unidadTerritorialPadre ;
+    sh:property [
+        sh:path arleko:unidadTerritorialPadre ;
+        sh:maxCount 1 ;
+        sh:message "unidadTerritorialPadre admite un solo valor."@es ;
+    ] .
+
+# ---------------------------------------------------------------------
+# C. El valor pertenece al esquema SKOS indicado
+# ---------------------------------------------------------------------
+
+shape:Esquema-tipoNorma a sh:NodeShape ;
+    sh:targetSubjectsOf arleko:tipoNorma ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "tipoNorma debe pertenecer a EsquemaTipoNorma."@es ;
+        sh:select """
+            PREFIX arleko: <https://w3id.org/arleko#>
+            PREFIX arlekov: <https://w3id.org/arleko/vocab#>
+            PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+            SELECT $this ?value
+            WHERE {
+                $this arleko:tipoNorma ?value .
+                FILTER NOT EXISTS { ?value skos:inScheme arlekov:EsquemaTipoNorma }
+            }
+        """ ;
+    ] .
+
+shape:Esquema-tipoNivel a sh:NodeShape ;
+    sh:targetSubjectsOf arleko:tipoNivel ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "tipoNivel debe pertenecer a EsquemaNivelUnidad."@es ;
+        sh:select """
+            PREFIX arleko: <https://w3id.org/arleko#>
+            PREFIX arlekov: <https://w3id.org/arleko/vocab#>
+            PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+            SELECT $this ?value
+            WHERE {
+                $this arleko:tipoNivel ?value .
+                FILTER NOT EXISTS { ?value skos:inScheme arlekov:EsquemaNivelUnidad }
+            }
+        """ ;
+    ] .
+
+shape:Esquema-tipoModificacion a sh:NodeShape ;
+    sh:targetSubjectsOf arleko:tipoModificacion ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "tipoModificacion debe pertenecer a EsquemaTipoModificacion."@es ;
+        sh:select """
+            PREFIX arleko: <https://w3id.org/arleko#>
+            PREFIX arlekov: <https://w3id.org/arleko/vocab#>
+            PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+            SELECT $this ?value
+            WHERE {
+                $this arleko:tipoModificacion ?value .
+                FILTER NOT EXISTS { ?value skos:inScheme arlekov:EsquemaTipoModificacion }
+            }
+        """ ;
+    ] .
+
+shape:Esquema-tipoReferencia a sh:NodeShape ;
+    sh:targetSubjectsOf arleko:tipoReferencia ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "tipoReferencia debe pertenecer a EsquemaTipoReferencia."@es ;
+        sh:select """
+            PREFIX arleko: <https://w3id.org/arleko#>
+            PREFIX arlekov: <https://w3id.org/arleko/vocab#>
+            PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+            SELECT $this ?value
+            WHERE {
+                $this arleko:tipoReferencia ?value .
+                FILTER NOT EXISTS { ?value skos:inScheme arlekov:EsquemaTipoReferencia }
+            }
+        """ ;
+    ] .
+
+shape:Esquema-modoReferencia a sh:NodeShape ;
+    sh:targetSubjectsOf arleko:modoReferencia ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "modoReferencia debe pertenecer a EsquemaModoReferencia."@es ;
+        sh:select """
+            PREFIX arleko: <https://w3id.org/arleko#>
+            PREFIX arlekov: <https://w3id.org/arleko/vocab#>
+            PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+            SELECT $this ?value
+            WHERE {
+                $this arleko:modoReferencia ?value .
+                FILTER NOT EXISTS { ?value skos:inScheme arlekov:EsquemaModoReferencia }
+            }
+        """ ;
+    ] .
+
+shape:Esquema-tipoVersion a sh:NodeShape ;
+    sh:targetSubjectsOf arleko:tipoVersion ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "tipoVersion debe pertenecer a EsquemaTipoVersion."@es ;
+        sh:select """
+            PREFIX arleko: <https://w3id.org/arleko#>
+            PREFIX arlekov: <https://w3id.org/arleko/vocab#>
+            PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+            SELECT $this ?value
+            WHERE {
+                $this arleko:tipoVersion ?value .
+                FILTER NOT EXISTS { ?value skos:inScheme arlekov:EsquemaTipoVersion }
+            }
+        """ ;
+    ] .
+
+shape:Esquema-estadoVigenciaActual a sh:NodeShape ;
+    sh:targetSubjectsOf arleko:estadoVigenciaActual ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "estadoVigenciaActual debe pertenecer a EsquemaEstadoLegal."@es ;
+        sh:select """
+            PREFIX arleko: <https://w3id.org/arleko#>
+            PREFIX arlekov: <https://w3id.org/arleko/vocab#>
+            PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+            SELECT $this ?value
+            WHERE {
+                $this arleko:estadoVigenciaActual ?value .
+                FILTER NOT EXISTS { ?value skos:inScheme arlekov:EsquemaEstadoLegal }
+            }
+        """ ;
+    ] .
+
+shape:Esquema-estadoAplicacionActual a sh:NodeShape ;
+    sh:targetSubjectsOf arleko:estadoAplicacionActual ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "estadoAplicacionActual debe pertenecer a EsquemaEstadoAplicacion."@es ;
+        sh:select """
+            PREFIX arleko: <https://w3id.org/arleko#>
+            PREFIX arlekov: <https://w3id.org/arleko/vocab#>
+            PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+            SELECT $this ?value
+            WHERE {
+                $this arleko:estadoAplicacionActual ?value .
+                FILTER NOT EXISTS { ?value skos:inScheme arlekov:EsquemaEstadoAplicacion }
+            }
+        """ ;
+    ] .
+
+shape:Esquema-estadoModificacionActual a sh:NodeShape ;
+    sh:targetSubjectsOf arleko:estadoModificacionActual ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "estadoModificacionActual debe pertenecer a EsquemaEstadoModificacion."@es ;
+        sh:select """
+            PREFIX arleko: <https://w3id.org/arleko#>
+            PREFIX arlekov: <https://w3id.org/arleko/vocab#>
+            PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+            SELECT $this ?value
+            WHERE {
+                $this arleko:estadoModificacionActual ?value .
+                FILTER NOT EXISTS { ?value skos:inScheme arlekov:EsquemaEstadoModificacion }
+            }
+        """ ;
+    ] .
+
+shape:Esquema-nivelJurisdiccion a sh:NodeShape ;
+    sh:targetSubjectsOf arleko:nivelJurisdiccion ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "nivelJurisdiccion debe pertenecer a EsquemaNivelJurisdiccion."@es ;
+        sh:select """
+            PREFIX arleko: <https://w3id.org/arleko#>
+            PREFIX arlekov: <https://w3id.org/arleko/vocab#>
+            PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+            SELECT $this ?value
+            WHERE {
+                $this arleko:nivelJurisdiccion ?value .
+                FILTER NOT EXISTS { ?value skos:inScheme arlekov:EsquemaNivelJurisdiccion }
+            }
+        """ ;
+    ] .
+
+shape:Esquema-estadoVerificacion a sh:NodeShape ;
+    sh:targetSubjectsOf arleko:estadoVerificacion ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "estadoVerificacion debe pertenecer a EsquemaEstadoVerificacion."@es ;
+        sh:select """
+            PREFIX arleko: <https://w3id.org/arleko#>
+            PREFIX arlekov: <https://w3id.org/arleko/vocab#>
+            PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+            SELECT $this ?value
+            WHERE {
+                $this arleko:estadoVerificacion ?value .
+                FILTER NOT EXISTS { ?value skos:inScheme arlekov:EsquemaEstadoVerificacion }
+            }
+        """ ;
+    ] .
+
+shape:Esquema-modoPromulgacion a sh:NodeShape ;
+    sh:targetSubjectsOf arleko:modoPromulgacion ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "modoPromulgacion debe pertenecer a EsquemaModoPromulgacion."@es ;
+        sh:select """
+            PREFIX arleko: <https://w3id.org/arleko#>
+            PREFIX arlekov: <https://w3id.org/arleko/vocab#>
+            PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+            SELECT $this ?value
+            WHERE {
+                $this arleko:modoPromulgacion ?value .
+                FILTER NOT EXISTS { ?value skos:inScheme arlekov:EsquemaModoPromulgacion }
+            }
+        """ ;
+    ] .
+
+# ---------------------------------------------------------------------
+# D. Intervalo, solapamiento y cadena de versiones
+# ---------------------------------------------------------------------
+
+shape:VersionIntervalo a sh:NodeShape ;
+    sh:targetClass arleko:Version ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "En una Version, fechaDesde debe ser anterior a fechaHasta."@es ;
+        sh:select """
+            PREFIX arleko: <https://w3id.org/arleko#>
+            PREFIX arlekov: <https://w3id.org/arleko/vocab#>
+            PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+            SELECT $this
+            WHERE {
+                $this arleko:fechaDesde ?desde ;
+                      arleko:fechaHasta ?hasta .
+                FILTER(!(?desde < ?hasta))
+            }
+        """ ;
+    ] .
+
+shape:VersionSolapamiento a sh:NodeShape ;
+    sh:targetClass arleko:Version ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "Dos versiones de la misma obra tienen intervalos solapados."@es ;
+        sh:select """
+            PREFIX arleko: <https://w3id.org/arleko#>
+            PREFIX arlekov: <https://w3id.org/arleko/vocab#>
+            PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+            SELECT $this ?otra
+            WHERE {
+                $this arleko:esVersionDe ?obra ;
+                      arleko:fechaDesde ?d1 ;
+                      arleko:fechaHasta ?h1 .
+                ?otra arleko:esVersionDe ?obra ;
+                      arleko:fechaDesde ?d2 ;
+                      arleko:fechaHasta ?h2 .
+                FILTER($this != ?otra)
+                FILTER(STR($this) < STR(?otra))
+                FILTER(?d1 < ?h2 && ?d2 < ?h1)
+            }
+        """ ;
+    ] .
+
+shape:VersionAnterior a sh:NodeShape ;
+    sh:targetSubjectsOf arleko:versionAnterior ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "versionAnterior debe enlazar versiones de la misma obra."@es ;
+        sh:select """
+            PREFIX arleko: <https://w3id.org/arleko#>
+            PREFIX arlekov: <https://w3id.org/arleko/vocab#>
+            PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+            SELECT $this
+            WHERE {
+                $this arleko:versionAnterior ?prev .
+                FILTER NOT EXISTS {
+                    $this arleko:esVersionDe ?obra .
+                    ?prev arleko:esVersionDe ?obra .
+                }
+            }
+        """ ;
+    ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "La fechaHasta de la versión anterior debe ser menor o igual que la fechaDesde de la siguiente."@es ;
+        sh:select """
+            PREFIX arleko: <https://w3id.org/arleko#>
+            PREFIX arlekov: <https://w3id.org/arleko/vocab#>
+            PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+            SELECT $this
+            WHERE {
+                $this arleko:versionAnterior ?prev .
+                ?prev arleko:fechaHasta ?hasta .
+                $this arleko:fechaDesde ?desde .
+                FILTER(?hasta > ?desde)
+            }
+        """ ;
+    ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "versionAnterior no puede formar un ciclo."@es ;
+        sh:select """
+            PREFIX arleko: <https://w3id.org/arleko#>
+            PREFIX arlekov: <https://w3id.org/arleko/vocab#>
+            PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+            SELECT $this
+            WHERE {
+                $this arleko:versionAnterior+ $this .
+            }
+        """ ;
+    ] .
+
+shape:VersionSiguiente a sh:NodeShape ;
+    sh:targetSubjectsOf arleko:versionSiguiente ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "versionSiguiente debe enlazar versiones de la misma obra."@es ;
+        sh:select """
+            PREFIX arleko: <https://w3id.org/arleko#>
+            PREFIX arlekov: <https://w3id.org/arleko/vocab#>
+            PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+            SELECT $this
+            WHERE {
+                $this arleko:versionSiguiente ?next .
+                FILTER NOT EXISTS {
+                    $this arleko:esVersionDe ?obra .
+                    ?next arleko:esVersionDe ?obra .
+                }
+            }
+        """ ;
+    ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "La fechaHasta de una versión debe ser menor o igual que la fechaDesde de versionSiguiente."@es ;
+        sh:select """
+            PREFIX arleko: <https://w3id.org/arleko#>
+            PREFIX arlekov: <https://w3id.org/arleko/vocab#>
+            PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+            SELECT $this
+            WHERE {
+                $this arleko:versionSiguiente ?next .
+                $this arleko:fechaHasta ?hasta .
+                ?next arleko:fechaDesde ?desde .
+                FILTER(?hasta > ?desde)
+            }
+        """ ;
+    ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "versionSiguiente no puede formar un ciclo."@es ;
+        sh:select """
+            PREFIX arleko: <https://w3id.org/arleko#>
+            PREFIX arlekov: <https://w3id.org/arleko/vocab#>
+            PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+            SELECT $this
+            WHERE {
+                $this arleko:versionSiguiente+ $this .
+            }
+        """ ;
+    ] .
+
+# ---------------------------------------------------------------------
+# E. Referencias e inversas
+# ---------------------------------------------------------------------
+
+shape:ReferenciaResuelta a sh:NodeShape ;
+    sh:targetSubjectsOf arleko:estaResuelta ;
+    sh:severity sh:Warning ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "Si estaResuelta es verdadera, destinoReferencia es obligatorio."@es ;
+        sh:select """
+            PREFIX arleko: <https://w3id.org/arleko#>
+            PREFIX arlekov: <https://w3id.org/arleko/vocab#>
+            PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+            SELECT $this
+            WHERE {
+                $this arleko:estaResuelta true .
+                FILTER NOT EXISTS { $this arleko:destinoReferencia ?destino }
+            }
+        """ ;
+    ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "Si estaResuelta es falsa, textoDestinoNoResuelto es obligatorio."@es ;
+        sh:select """
+            PREFIX arleko: <https://w3id.org/arleko#>
+            PREFIX arlekov: <https://w3id.org/arleko/vocab#>
+            PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+            SELECT $this
+            WHERE {
+                $this arleko:estaResuelta false .
+                FILTER NOT EXISTS { $this arleko:textoDestinoNoResuelto ?texto }
+            }
+        """ ;
+    ] .
+
+shape:VersionFuenteReferencia a sh:NodeShape ;
+    sh:targetSubjectsOf arleko:versionFuenteReferencia ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "versionFuenteReferencia debe ser una versión de fuenteReferencia."@es ;
+        sh:select """
+            PREFIX arleko: <https://w3id.org/arleko#>
+            PREFIX arlekov: <https://w3id.org/arleko/vocab#>
+            PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+            SELECT $this
+            WHERE {
+                $this arleko:versionFuenteReferencia ?version ;
+                      arleko:fuenteReferencia ?fuente .
+                FILTER NOT EXISTS { ?version arleko:esVersionDe ?fuente }
+            }
+        """ ;
+    ] .
+
+shape:VersionDestinoReferencia a sh:NodeShape ;
+    sh:targetSubjectsOf arleko:versionDestinoReferencia ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "versionDestinoReferencia debe ser una versión de destinoReferencia."@es ;
+        sh:select """
+            PREFIX arleko: <https://w3id.org/arleko#>
+            PREFIX arlekov: <https://w3id.org/arleko/vocab#>
+            PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+            SELECT $this
+            WHERE {
+                $this arleko:versionDestinoReferencia ?version ;
+                      arleko:destinoReferencia ?destino .
+                FILTER NOT EXISTS { ?version arleko:esVersionDe ?destino }
+            }
+        """ ;
+    ] .
+
+# Si un lado de la inversa está afirmado, no puede contradecir al otro.
+# Omitir la inversa no es un incumplimiento: owl:inverseOf no obliga a
+# materializar las dos direcciones.
+
+shape:Inversa-esHijoDe a sh:NodeShape ;
+    sh:targetSubjectsOf arleko:esHijoDe ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "esHijoDe no coincide con tieneHijo."@es ;
+        sh:select """
+            PREFIX arleko: <https://w3id.org/arleko#>
+            PREFIX arlekov: <https://w3id.org/arleko/vocab#>
+            PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+            SELECT $this
+            WHERE {
+                $this arleko:esHijoDe ?obj .
+                {
+                    ?obj arleko:tieneHijo ?s .
+                    FILTER NOT EXISTS { ?obj arleko:tieneHijo $this }
+                } UNION {
+                    ?other arleko:tieneHijo $this .
+                    FILTER(?other != ?obj)
+                }
+            }
+        """ ;
+    ] .
+
+shape:Inversa-tieneHijo a sh:NodeShape ;
+    sh:targetSubjectsOf arleko:tieneHijo ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "tieneHijo no coincide con esHijoDe."@es ;
+        sh:select """
+            PREFIX arleko: <https://w3id.org/arleko#>
+            PREFIX arlekov: <https://w3id.org/arleko/vocab#>
+            PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+            SELECT $this
+            WHERE {
+                $this arleko:tieneHijo ?subj .
+                ?subj arleko:esHijoDe ?obj .
+                FILTER(?obj != $this)
+            }
+        """ ;
+    ] .
+
+shape:Inversa-perteneceANorma a sh:NodeShape ;
+    sh:targetSubjectsOf arleko:perteneceANorma ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "perteneceANorma no coincide con tieneUnidad."@es ;
+        sh:select """
+            PREFIX arleko: <https://w3id.org/arleko#>
+            PREFIX arlekov: <https://w3id.org/arleko/vocab#>
+            PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+            SELECT $this
+            WHERE {
+                $this arleko:perteneceANorma ?obj .
+                {
+                    ?obj arleko:tieneUnidad ?s .
+                    FILTER NOT EXISTS { ?obj arleko:tieneUnidad $this }
+                } UNION {
+                    ?other arleko:tieneUnidad $this .
+                    FILTER(?other != ?obj)
+                }
+            }
+        """ ;
+    ] .
+
+shape:Inversa-tieneUnidad a sh:NodeShape ;
+    sh:targetSubjectsOf arleko:tieneUnidad ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "tieneUnidad no coincide con perteneceANorma."@es ;
+        sh:select """
+            PREFIX arleko: <https://w3id.org/arleko#>
+            PREFIX arlekov: <https://w3id.org/arleko/vocab#>
+            PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+            SELECT $this
+            WHERE {
+                $this arleko:tieneUnidad ?subj .
+                ?subj arleko:perteneceANorma ?obj .
+                FILTER(?obj != $this)
+            }
+        """ ;
+    ] .
+
+shape:Inversa-esVersionDe a sh:NodeShape ;
+    sh:targetSubjectsOf arleko:esVersionDe ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "esVersionDe no coincide con tieneVersion."@es ;
+        sh:select """
+            PREFIX arleko: <https://w3id.org/arleko#>
+            PREFIX arlekov: <https://w3id.org/arleko/vocab#>
+            PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+            SELECT $this
+            WHERE {
+                $this arleko:esVersionDe ?obj .
+                {
+                    ?obj arleko:tieneVersion ?s .
+                    FILTER NOT EXISTS { ?obj arleko:tieneVersion $this }
+                } UNION {
+                    ?other arleko:tieneVersion $this .
+                    FILTER(?other != ?obj)
+                }
+            }
+        """ ;
+    ] .
+
+shape:Inversa-tieneVersion a sh:NodeShape ;
+    sh:targetSubjectsOf arleko:tieneVersion ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "tieneVersion no coincide con esVersionDe."@es ;
+        sh:select """
+            PREFIX arleko: <https://w3id.org/arleko#>
+            PREFIX arlekov: <https://w3id.org/arleko/vocab#>
+            PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+            SELECT $this
+            WHERE {
+                $this arleko:tieneVersion ?subj .
+                ?subj arleko:esVersionDe ?obj .
+                FILTER(?obj != $this)
+            }
+        """ ;
+    ] .
+
+shape:Inversa-obraActuante a sh:NodeShape ;
+    sh:targetSubjectsOf arleko:obraActuante ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "obraActuante no coincide con realizaActo."@es ;
+        sh:select """
+            PREFIX arleko: <https://w3id.org/arleko#>
+            PREFIX arlekov: <https://w3id.org/arleko/vocab#>
+            PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+            SELECT $this
+            WHERE {
+                $this arleko:obraActuante ?obj .
+                {
+                    ?obj arleko:realizaActo ?s .
+                    FILTER NOT EXISTS { ?obj arleko:realizaActo $this }
+                } UNION {
+                    ?other arleko:realizaActo $this .
+                    FILTER(?other != ?obj)
+                }
+            }
+        """ ;
+    ] .
+
+shape:Inversa-realizaActo a sh:NodeShape ;
+    sh:targetSubjectsOf arleko:realizaActo ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "realizaActo no coincide con obraActuante."@es ;
+        sh:select """
+            PREFIX arleko: <https://w3id.org/arleko#>
+            PREFIX arlekov: <https://w3id.org/arleko/vocab#>
+            PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+            SELECT $this
+            WHERE {
+                $this arleko:realizaActo ?subj .
+                ?subj arleko:obraActuante ?obj .
+                FILTER(?obj != $this)
+            }
+        """ ;
+    ] .
+
+shape:Inversa-obraDestino a sh:NodeShape ;
+    sh:targetSubjectsOf arleko:obraDestino ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "obraDestino no coincide con afectadaPorActo."@es ;
+        sh:select """
+            PREFIX arleko: <https://w3id.org/arleko#>
+            PREFIX arlekov: <https://w3id.org/arleko/vocab#>
+            PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+            SELECT $this
+            WHERE {
+                $this arleko:obraDestino ?obj .
+                {
+                    ?obj arleko:afectadaPorActo ?s .
+                    FILTER NOT EXISTS { ?obj arleko:afectadaPorActo $this }
+                } UNION {
+                    ?other arleko:afectadaPorActo $this .
+                    FILTER(?other != ?obj)
+                }
+            }
+        """ ;
+    ] .
+
+shape:Inversa-afectadaPorActo a sh:NodeShape ;
+    sh:targetSubjectsOf arleko:afectadaPorActo ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "afectadaPorActo no coincide con obraDestino."@es ;
+        sh:select """
+            PREFIX arleko: <https://w3id.org/arleko#>
+            PREFIX arlekov: <https://w3id.org/arleko/vocab#>
+            PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+            SELECT $this
+            WHERE {
+                $this arleko:afectadaPorActo ?subj .
+                ?subj arleko:obraDestino ?obj .
+                FILTER(?obj != $this)
+            }
+        """ ;
+    ] .
+
+shape:Inversa-creadaPorActo a sh:NodeShape ;
+    sh:targetSubjectsOf arleko:creadaPorActo ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "creadaPorActo no coincide con produceVersion."@es ;
+        sh:select """
+            PREFIX arleko: <https://w3id.org/arleko#>
+            PREFIX arlekov: <https://w3id.org/arleko/vocab#>
+            PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+            SELECT $this
+            WHERE {
+                $this arleko:creadaPorActo ?obj .
+                {
+                    ?obj arleko:produceVersion ?s .
+                    FILTER NOT EXISTS { ?obj arleko:produceVersion $this }
+                } UNION {
+                    ?other arleko:produceVersion $this .
+                    FILTER(?other != ?obj)
+                }
+            }
+        """ ;
+    ] .
+
+shape:Inversa-produceVersion a sh:NodeShape ;
+    sh:targetSubjectsOf arleko:produceVersion ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "produceVersion no coincide con creadaPorActo."@es ;
+        sh:select """
+            PREFIX arleko: <https://w3id.org/arleko#>
+            PREFIX arlekov: <https://w3id.org/arleko/vocab#>
+            PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+            SELECT $this
+            WHERE {
+                $this arleko:produceVersion ?subj .
+                ?subj arleko:creadaPorActo ?obj .
+                FILTER(?obj != $this)
+            }
+        """ ;
+    ] .
+
+shape:Inversa-cerradaPorActo a sh:NodeShape ;
+    sh:targetSubjectsOf arleko:cerradaPorActo ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "cerradaPorActo no coincide con cierraVersion."@es ;
+        sh:select """
+            PREFIX arleko: <https://w3id.org/arleko#>
+            PREFIX arlekov: <https://w3id.org/arleko/vocab#>
+            PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+            SELECT $this
+            WHERE {
+                $this arleko:cerradaPorActo ?obj .
+                {
+                    ?obj arleko:cierraVersion ?s .
+                    FILTER NOT EXISTS { ?obj arleko:cierraVersion $this }
+                } UNION {
+                    ?other arleko:cierraVersion $this .
+                    FILTER(?other != ?obj)
+                }
+            }
+        """ ;
+    ] .
+
+shape:Inversa-cierraVersion a sh:NodeShape ;
+    sh:targetSubjectsOf arleko:cierraVersion ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "cierraVersion no coincide con cerradaPorActo."@es ;
+        sh:select """
+            PREFIX arleko: <https://w3id.org/arleko#>
+            PREFIX arlekov: <https://w3id.org/arleko/vocab#>
+            PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+            SELECT $this
+            WHERE {
+                $this arleko:cierraVersion ?subj .
+                ?subj arleko:cerradaPorActo ?obj .
+                FILTER(?obj != $this)
+            }
+        """ ;
+    ] .
+
+shape:Inversa-fuenteReferencia a sh:NodeShape ;
+    sh:targetSubjectsOf arleko:fuenteReferencia ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "fuenteReferencia no coincide con tieneReferencia."@es ;
+        sh:select """
+            PREFIX arleko: <https://w3id.org/arleko#>
+            PREFIX arlekov: <https://w3id.org/arleko/vocab#>
+            PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+            SELECT $this
+            WHERE {
+                $this arleko:fuenteReferencia ?obj .
+                {
+                    ?obj arleko:tieneReferencia ?s .
+                    FILTER NOT EXISTS { ?obj arleko:tieneReferencia $this }
+                } UNION {
+                    ?other arleko:tieneReferencia $this .
+                    FILTER(?other != ?obj)
+                }
+            }
+        """ ;
+    ] .
+
+shape:Inversa-tieneReferencia a sh:NodeShape ;
+    sh:targetSubjectsOf arleko:tieneReferencia ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "tieneReferencia no coincide con fuenteReferencia."@es ;
+        sh:select """
+            PREFIX arleko: <https://w3id.org/arleko#>
+            PREFIX arlekov: <https://w3id.org/arleko/vocab#>
+            PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+            SELECT $this
+            WHERE {
+                $this arleko:tieneReferencia ?subj .
+                ?subj arleko:fuenteReferencia ?obj .
+                FILTER(?obj != $this)
+            }
+        """ ;
+    ] .
+
+shape:Inversa-predecesorOrgano a sh:NodeShape ;
+    sh:targetSubjectsOf arleko:predecesorOrgano ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "predecesorOrgano no coincide con sucesorOrgano."@es ;
+        sh:select """
+            PREFIX arleko: <https://w3id.org/arleko#>
+            PREFIX arlekov: <https://w3id.org/arleko/vocab#>
+            PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+            SELECT $this
+            WHERE {
+                $this arleko:predecesorOrgano ?obj .
+                {
+                    ?obj arleko:sucesorOrgano ?s .
+                    FILTER NOT EXISTS { ?obj arleko:sucesorOrgano $this }
+                } UNION {
+                    ?other arleko:sucesorOrgano $this .
+                    FILTER(?other != ?obj)
+                }
+            }
+        """ ;
+    ] .
+
+shape:Inversa-sucesorOrgano a sh:NodeShape ;
+    sh:targetSubjectsOf arleko:sucesorOrgano ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "sucesorOrgano no coincide con predecesorOrgano."@es ;
+        sh:select """
+            PREFIX arleko: <https://w3id.org/arleko#>
+            PREFIX arlekov: <https://w3id.org/arleko/vocab#>
+            PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+            SELECT $this
+            WHERE {
+                $this arleko:sucesorOrgano ?subj .
+                ?subj arleko:predecesorOrgano ?obj .
+                FILTER(?obj != $this)
+            }
+        """ ;
+    ] .
+
+shape:Inversa-modifica a sh:NodeShape ;
+    sh:targetSubjectsOf arleko:modifica ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "modifica no coincide con modificadaPor."@es ;
+        sh:select """
+            PREFIX arleko: <https://w3id.org/arleko#>
+            PREFIX arlekov: <https://w3id.org/arleko/vocab#>
+            PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+            SELECT $this
+            WHERE {
+                $this arleko:modifica ?obj .
+                ?obj arleko:modificadaPor ?s .
+                FILTER NOT EXISTS { ?obj arleko:modificadaPor $this }
+            }
+        """ ;
+    ] .
+
+shape:Inversa-modificadaPor a sh:NodeShape ;
+    sh:targetSubjectsOf arleko:modificadaPor ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "modificadaPor no coincide con modifica."@es ;
+        sh:select """
+            PREFIX arleko: <https://w3id.org/arleko#>
+            PREFIX arlekov: <https://w3id.org/arleko/vocab#>
+            PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+            SELECT $this
+            WHERE {
+                $this arleko:modificadaPor ?subj .
+                ?subj arleko:modifica ?o .
+                FILTER NOT EXISTS { ?subj arleko:modifica $this }
+            }
+        """ ;
+    ] .
+
+shape:Inversa-enmienda a sh:NodeShape ;
+    sh:targetSubjectsOf arleko:enmienda ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "enmienda no coincide con enmendadaPor."@es ;
+        sh:select """
+            PREFIX arleko: <https://w3id.org/arleko#>
+            PREFIX arlekov: <https://w3id.org/arleko/vocab#>
+            PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+            SELECT $this
+            WHERE {
+                $this arleko:enmienda ?obj .
+                ?obj arleko:enmendadaPor ?s .
+                FILTER NOT EXISTS { ?obj arleko:enmendadaPor $this }
+            }
+        """ ;
+    ] .
+
+shape:Inversa-enmendadaPor a sh:NodeShape ;
+    sh:targetSubjectsOf arleko:enmendadaPor ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "enmendadaPor no coincide con enmienda."@es ;
+        sh:select """
+            PREFIX arleko: <https://w3id.org/arleko#>
+            PREFIX arlekov: <https://w3id.org/arleko/vocab#>
+            PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+            SELECT $this
+            WHERE {
+                $this arleko:enmendadaPor ?subj .
+                ?subj arleko:enmienda ?o .
+                FILTER NOT EXISTS { ?subj arleko:enmienda $this }
+            }
+        """ ;
+    ] .
+
+shape:Inversa-deroga a sh:NodeShape ;
+    sh:targetSubjectsOf arleko:deroga ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "deroga no coincide con derogadaPor."@es ;
+        sh:select """
+            PREFIX arleko: <https://w3id.org/arleko#>
+            PREFIX arlekov: <https://w3id.org/arleko/vocab#>
+            PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+            SELECT $this
+            WHERE {
+                $this arleko:deroga ?obj .
+                ?obj arleko:derogadaPor ?s .
+                FILTER NOT EXISTS { ?obj arleko:derogadaPor $this }
+            }
+        """ ;
+    ] .
+
+shape:Inversa-derogadaPor a sh:NodeShape ;
+    sh:targetSubjectsOf arleko:derogadaPor ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "derogadaPor no coincide con deroga."@es ;
+        sh:select """
+            PREFIX arleko: <https://w3id.org/arleko#>
+            PREFIX arlekov: <https://w3id.org/arleko/vocab#>
+            PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+            SELECT $this
+            WHERE {
+                $this arleko:derogadaPor ?subj .
+                ?subj arleko:deroga ?o .
+                FILTER NOT EXISTS { ?subj arleko:deroga $this }
+            }
+        """ ;
+    ] .
+
+shape:Inversa-destinoReferencia a sh:NodeShape ;
+    sh:targetSubjectsOf arleko:destinoReferencia ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "destinoReferencia no coincide con objetoDeReferencia."@es ;
+        sh:select """
+            PREFIX arleko: <https://w3id.org/arleko#>
+            PREFIX arlekov: <https://w3id.org/arleko/vocab#>
+            PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+            SELECT $this
+            WHERE {
+                $this arleko:destinoReferencia ?obj .
+                ?obj arleko:objetoDeReferencia ?s .
+                FILTER NOT EXISTS { ?obj arleko:objetoDeReferencia $this }
+            }
+        """ ;
+    ] .
+
+shape:Inversa-objetoDeReferencia a sh:NodeShape ;
+    sh:targetSubjectsOf arleko:objetoDeReferencia ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "objetoDeReferencia no coincide con destinoReferencia."@es ;
+        sh:select """
+            PREFIX arleko: <https://w3id.org/arleko#>
+            PREFIX arlekov: <https://w3id.org/arleko/vocab#>
+            PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+            SELECT $this
+            WHERE {
+                $this arleko:objetoDeReferencia ?subj .
+                ?subj arleko:destinoReferencia ?o .
+                FILTER NOT EXISTS { ?subj arleko:destinoReferencia $this }
+            }
+        """ ;
+    ] .
+
+# ---------------------------------------------------------------------
+# F. Clases disjuntas y tipos de datos
+# ---------------------------------------------------------------------
+
+shape:ClasesDisjuntas a sh:NodeShape ;
+    sh:targetClass arleko:Norma, arleko:UnidadNormativa, arleko:Version,
+        arleko:ActoModificatorio, arleko:Referencia, arleko:EdicionBoletinOficial,
+        arleko:OrganoEmisor, arleko:SujetoRegulado ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "El nodo no puede ser instancia de dos clases disjuntas de AR-LEKO."@es ;
+        sh:select """
+            PREFIX arleko: <https://w3id.org/arleko#>
+            PREFIX arlekov: <https://w3id.org/arleko/vocab#>
+            PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+            SELECT $this ?c1 ?c2
+            WHERE {
+                $this a ?c1, ?c2 .
+                FILTER(?c1 IN (
+                    arleko:Norma, arleko:UnidadNormativa, arleko:Version,
+                    arleko:ActoModificatorio, arleko:Referencia,
+                    arleko:EdicionBoletinOficial, arleko:OrganoEmisor,
+                    arleko:SujetoRegulado))
+                FILTER(?c2 IN (
+                    arleko:Norma, arleko:UnidadNormativa, arleko:Version,
+                    arleko:ActoModificatorio, arleko:Referencia,
+                    arleko:EdicionBoletinOficial, arleko:OrganoEmisor,
+                    arleko:SujetoRegulado))
+                FILTER(STR(?c1) < STR(?c2))
+            }
+        """ ;
+    ] .
+
+shape:Dato-fechaNorma a sh:NodeShape ;
+    sh:targetSubjectsOf arleko:fechaNorma ;
+    sh:property [
+        sh:path arleko:fechaNorma ;
+        sh:datatype xsd:date ;
+        sh:message "fechaNorma debe ser xsd:date."@es ;
+    ] .
+
+shape:Dato-fechaSancion a sh:NodeShape ;
+    sh:targetSubjectsOf arleko:fechaSancion ;
+    sh:property [
+        sh:path arleko:fechaSancion ;
+        sh:datatype xsd:date ;
+        sh:message "fechaSancion debe ser xsd:date."@es ;
+    ] .
+
+shape:Dato-fechaPromulgada a sh:NodeShape ;
+    sh:targetSubjectsOf arleko:fechaPromulgada ;
+    sh:property [
+        sh:path arleko:fechaPromulgada ;
+        sh:datatype xsd:date ;
+        sh:message "fechaPromulgada debe ser xsd:date."@es ;
+    ] .
+
+shape:Dato-fechaDictada a sh:NodeShape ;
+    sh:targetSubjectsOf arleko:fechaDictada ;
+    sh:property [
+        sh:path arleko:fechaDictada ;
+        sh:datatype xsd:date ;
+        sh:message "fechaDictada debe ser xsd:date."@es ;
+    ] .
+
+shape:Dato-fechaPublicacion a sh:NodeShape ;
+    sh:targetSubjectsOf arleko:fechaPublicacion ;
+    sh:property [
+        sh:path arleko:fechaPublicacion ;
+        sh:datatype xsd:date ;
+        sh:message "fechaPublicacion debe ser xsd:date."@es ;
+    ] .
+
+shape:Dato-fechaEntradaVigencia a sh:NodeShape ;
+    sh:targetSubjectsOf arleko:fechaEntradaVigencia ;
+    sh:property [
+        sh:path arleko:fechaEntradaVigencia ;
+        sh:datatype xsd:date ;
+        sh:message "fechaEntradaVigencia debe ser xsd:date."@es ;
+    ] .
+
+shape:Dato-fechaCeseVigencia a sh:NodeShape ;
+    sh:targetSubjectsOf arleko:fechaCeseVigencia ;
+    sh:property [
+        sh:path arleko:fechaCeseVigencia ;
+        sh:datatype xsd:date ;
+        sh:message "fechaCeseVigencia debe ser xsd:date."@es ;
+    ] .
+
+shape:Dato-fechaVeto a sh:NodeShape ;
+    sh:targetSubjectsOf arleko:fechaVeto ;
+    sh:property [
+        sh:path arleko:fechaVeto ;
+        sh:datatype xsd:date ;
+        sh:message "fechaVeto debe ser xsd:date."@es ;
+    ] .
+
+shape:Dato-fechaFirmaTratado a sh:NodeShape ;
+    sh:targetSubjectsOf arleko:fechaFirmaTratado ;
+    sh:property [
+        sh:path arleko:fechaFirmaTratado ;
+        sh:datatype xsd:date ;
+        sh:message "fechaFirmaTratado debe ser xsd:date."@es ;
+    ] .
+
+shape:Dato-fechaRatificacion a sh:NodeShape ;
+    sh:targetSubjectsOf arleko:fechaRatificacion ;
+    sh:property [
+        sh:path arleko:fechaRatificacion ;
+        sh:datatype xsd:date ;
+        sh:message "fechaRatificacion debe ser xsd:date."@es ;
+    ] .
+
+shape:Dato-fechaDesde a sh:NodeShape ;
+    sh:targetSubjectsOf arleko:fechaDesde ;
+    sh:property [
+        sh:path arleko:fechaDesde ;
+        sh:datatype xsd:date ;
+        sh:message "fechaDesde debe ser xsd:date."@es ;
+    ] .
+
+shape:Dato-fechaHasta a sh:NodeShape ;
+    sh:targetSubjectsOf arleko:fechaHasta ;
+    sh:property [
+        sh:path arleko:fechaHasta ;
+        sh:datatype xsd:date ;
+        sh:message "fechaHasta debe ser xsd:date."@es ;
+    ] .
+
+shape:Dato-vigenteDesde a sh:NodeShape ;
+    sh:targetSubjectsOf arleko:vigenteDesde ;
+    sh:property [
+        sh:path arleko:vigenteDesde ;
+        sh:datatype xsd:date ;
+        sh:message "vigenteDesde debe ser xsd:date."@es ;
+    ] .
+
+shape:Dato-fechaEdicion a sh:NodeShape ;
+    sh:targetSubjectsOf arleko:fechaEdicion ;
+    sh:property [
+        sh:path arleko:fechaEdicion ;
+        sh:datatype xsd:date ;
+        sh:message "fechaEdicion debe ser xsd:date."@es ;
+    ] .
+
+shape:Dato-fechaInicioActividad a sh:NodeShape ;
+    sh:targetSubjectsOf arleko:fechaInicioActividad ;
+    sh:property [
+        sh:path arleko:fechaInicioActividad ;
+        sh:datatype xsd:date ;
+        sh:message "fechaInicioActividad debe ser xsd:date."@es ;
+    ] .
+
+shape:Dato-fechaCeseActividad a sh:NodeShape ;
+    sh:targetSubjectsOf arleko:fechaCeseActividad ;
+    sh:property [
+        sh:path arleko:fechaCeseActividad ;
+        sh:datatype xsd:date ;
+        sh:message "fechaCeseActividad debe ser xsd:date."@es ;
+    ] .
+
+shape:Dato-anioNorma a sh:NodeShape ;
+    sh:targetSubjectsOf arleko:anioNorma ;
+    sh:property [
+        sh:path arleko:anioNorma ;
+        sh:datatype xsd:gYear ;
+        sh:message "anioNorma debe ser xsd:gYear."@es ;
+    ] .
+
+shape:Dato-esTextoOrdenado a sh:NodeShape ;
+    sh:targetSubjectsOf arleko:esTextoOrdenado ;
+    sh:property [
+        sh:path arleko:esTextoOrdenado ;
+        sh:datatype xsd:boolean ;
+        sh:message "esTextoOrdenado debe ser xsd:boolean."@es ;
+    ] .
+
+shape:Dato-estaResuelta a sh:NodeShape ;
+    sh:targetSubjectsOf arleko:estaResuelta ;
+    sh:property [
+        sh:path arleko:estaResuelta ;
+        sh:datatype xsd:boolean ;
+        sh:message "estaResuelta debe ser xsd:boolean."@es ;
+    ] .
+
+shape:Dato-esTratadoDDHH a sh:NodeShape ;
+    sh:targetSubjectsOf arleko:esTratadoDDHH ;
+    sh:property [
+        sh:path arleko:esTratadoDDHH ;
+        sh:datatype xsd:boolean ;
+        sh:message "esTratadoDDHH debe ser xsd:boolean."@es ;
+    ] .
+
+shape:Dato-confianzaExtraccion a sh:NodeShape ;
+    sh:targetSubjectsOf arleko:confianzaExtraccion ;
+    sh:property [
+        sh:path arleko:confianzaExtraccion ;
+        sh:datatype xsd:decimal ;
+        sh:message "confianzaExtraccion debe ser xsd:decimal."@es ;
+    ] .
+
+shape:Dato-posicion a sh:NodeShape ;
+    sh:targetSubjectsOf arleko:posicion ;
+    sh:property [
+        sh:path arleko:posicion ;
+        sh:datatype xsd:positiveInteger ;
+        sh:message "posicion debe ser xsd:positiveInteger."@es ;
+    ] .
+
+shape:Dato-numeroBase a sh:NodeShape ;
+    sh:targetSubjectsOf arleko:numeroBase ;
+    sh:property [
+        sh:path arleko:numeroBase ;
+        sh:datatype xsd:nonNegativeInteger ;
+        sh:message "numeroBase debe ser xsd:nonNegativeInteger."@es ;
+    ] .
+
+shape:Dato-documentoFuente a sh:NodeShape ;
+    sh:targetSubjectsOf arleko:documentoFuente ;
+    sh:property [
+        sh:path arleko:documentoFuente ;
+        sh:datatype xsd:anyURI ;
+        sh:message "documentoFuente debe ser xsd:anyURI."@es ;
+    ] .
+
+shape:Dato-urlPublicacion a sh:NodeShape ;
+    sh:targetSubjectsOf arleko:urlPublicacion ;
+    sh:property [
+        sh:path arleko:urlPublicacion ;
+        sh:datatype xsd:anyURI ;
+        sh:message "urlPublicacion debe ser xsd:anyURI."@es ;
+    ] .

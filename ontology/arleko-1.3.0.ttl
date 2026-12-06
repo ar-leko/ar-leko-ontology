@@ -17,27 +17,46 @@
 # Namespace de vocabularios: https://w3id.org/arleko/vocab#
 #
 # w3id.org no aloja este archivo: redirige esos IRI a las representaciones
-# publicadas con este repositorio. La redirección queda definida en
-# publication/w3id/ids/arleko/.htaccess y solo resuelve después de que
-# el pull request a perma-id/w3id.org esté fusionado.
+# publicadas con este repositorio. La redirección está en
+# publication/w3id/ids/arleko/.htaccess.
 # =====================================================================
 
 <https://w3id.org/arleko> a owl:Ontology ;
     owl:versionIRI <https://w3id.org/arleko/1.3.0> ;
     owl:versionInfo "1.3.0" ;
-    dcterms:title "AR-LEKO - Ontología del Conocimiento Jurídico Argentino"@es ;
-    dcterms:title "AR-LEKO - Argentine Legal Knowledge Ontology"@en ;
-    dcterms:title "AR-LEKO - Ontologia do Conhecimento Jurídico Argentino"@pt ;
-    dcterms:description "Ontología OWL 2 para representar normas jurídicas argentinas, su estructura, sus versiones temporales, sus modificaciones y su contexto institucional y territorial."@es ;
-    dcterms:description "OWL 2 ontology for Argentine legal norms, their structure, temporal versions, amendments, and institutional and territorial context."@en ;
+    dcterms:title "AR-LEKO - Ontología del sistema jurídico argentino"@es ;
+    dcterms:title "AR-LEKO - Ontology of the Argentine Legal System"@en ;
+    dcterms:title "AR-LEKO - Ontologia do sistema jurídico argentino"@pt ;
+    dcterms:description "Ontología OWL 2 del sistema jurídico argentino en su dimensión normativa. Relaciona las leyes y demás normas con su estructura, sus versiones, sus modificaciones, sus referencias, los órganos que las dictan y la jurisdicción y el territorio en que se sitúan. Es un esquema de la web semántica para construir grafos de conocimiento sobre leyes y alimentar con ellos sistemas de recuperación aumentada (RAG)."@es ;
+    dcterms:description "OWL 2 ontology of the Argentine legal system in its normative dimension. It relates laws and other norms to their structure, versions, amendments, cross-references, issuing authorities, and the jurisdiction and territory in which they sit. It is a semantic web schema for building knowledge graphs of laws and for feeding those graphs to retrieval-augmented generation (RAG) systems."@en ;
     dcterms:created "2026-11-20"^^xsd:date ;
     dcterms:modified "2026-11-20"^^xsd:date ;
+    rdfs:label "AR-LEKO"@es ;
+    rdfs:label "AR-LEKO"@en ;
+    rdfs:label "AR-LEKO"@pt ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
     dcterms:creator <https://github.com/ar-leko> ;
+    dcterms:language <http://id.loc.gov/vocabulary/iso639-1/es> ,
+                    <http://id.loc.gov/vocabulary/iso639-1/en> ,
+                    <http://id.loc.gov/vocabulary/iso639-1/pt> ;
+    dcterms:subject "sistema jurídico argentino"@es ;
+    dcterms:subject "leyes argentinas"@es ;
+    dcterms:subject "normas jurídicas argentinas"@es ;
+    dcterms:subject "Argentine legal system"@en ;
+    dcterms:subject "Argentine laws"@en ;
+    dcterms:subject "Argentine legislation"@en ;
+    dcterms:subject "sistema jurídico argentino"@pt ;
+    dcterms:subject "leis argentinas"@pt ;
+    dcterms:subject "normas jurídicas argentinas"@pt ;
+    rdfs:seeAlso <https://ar-leko.github.io/ar-leko-ontology/> ,
+                 <https://github.com/ar-leko/ar-leko-ontology> ;
     vann:preferredNamespacePrefix "arleko" ;
     vann:preferredNamespaceUri "https://w3id.org/arleko#" ;
-    rdfs:comment """AR-LEKO (Argentine Legal Knowledge Ontology) es una ontología OWL 2 para representar
-normas jurídicas argentinas de cualquier nivel y de cualquier organismo emisor.
+    rdfs:comment """AR-LEKO es una ontología OWL 2 del sistema jurídico argentino, en su dimensión normativa.
+Describe leyes y demás normas, su estructura, sus versiones, sus modificaciones, sus referencias,
+los órganos que las dictan y la jurisdicción y el territorio en que se sitúan.
+Es un esquema de la web semántica para construir grafos de conocimiento sobre leyes
+y alimentar con ellos sistemas de recuperación aumentada (RAG).
 
 CAMBIOS v1.3.0:
 - Etiquetas en portugués (@pt) para todas las clases, propiedades y conceptos.
