@@ -275,7 +275,9 @@ El perfil cubre estas comprobaciones:
 - Un mismo nodo no puede ser a la vez instancia de dos de estas clases: `Norma`, `UnidadNormativa`, `Version`, `ActoModificatorio`, `Referencia`, `EdicionBoletinOficial`, `OrganoEmisor` y `SujetoRegulado`.
 - Tipos literales de fechas (`xsd:date`), `anioNorma` (`xsd:gYear`), booleanos, `confianzaExtraccion` (`xsd:decimal`), `posicion` (`xsd:positiveInteger`), `numeroBase` (`xsd:nonNegativeInteger`) y los IRI `documentoFuente` y `urlPublicacion`.
 
-El Turtle vigente se parseó con RDFLib: 2.017 tripletas, 12 clases, 76 propiedades de objeto, 50 propiedades de datos y 113 conceptos SKOS. Esa comprobación confirma que el archivo es Turtle válido. La validación SHACL de la sección 10 ya está implementada y las 29 pruebas pasan.
+El Turtle vigente se parseó con RDFLib: 2.016 tripletas, 12 clases, 76 propiedades de objeto, 50 propiedades de datos y 113 conceptos SKOS. Esa comprobación confirma que el archivo es Turtle válido. La validación SHACL de la sección 10 ya está implementada y las 29 pruebas pasan.
+
+La ontología está validada con [OOPS!](https://oops.linkeddata.es/) (OntOlogy Pitfall Scanner). El escaneo del 7 de diciembre de 2026, sobre `ontology/arleko-1.3.0.ttl` en RDF/XML, no reportó advertencias ni el pitfall crítico P19. Se corrigió el dominio de `arleko:materia`: antes tenía dos `rdfs:domain` (`ObraJuridica` y `UnidadNormativa`), que en OWL se interpretan como intersección; quedó un solo dominio `arleko:ObraJuridica`, suficiente porque `UnidadNormativa` es subclase. Quedan hallazgos menores o esperados: P08 (faltan `rdfs:comment` en elementos que sí tienen `rdfs:label` en `es`, `en` y `pt`), P11 (inversas sin dominio o rango propios), P13 (propiedades hacia conceptos SKOS sin inversa) y P34/P35 (clases y propiedades de SKOS y ELI sin tipado local, por alineación externa).
 
 ## 11. Límites del modelo y trabajo futuro
 
@@ -295,7 +297,7 @@ The main modeling improvement in version 1.3.0 is the separation of legal status
 
 Canonical IRI: <https://w3id.org/arleko>. Version IRI: <https://w3id.org/arleko/1.3.0>. Prefixes: `arleko:` = `https://w3id.org/arleko#`, `arlekov:` = `https://w3id.org/arleko/vocab#`. Current Turtle: <https://ar-leko.github.io/ar-leko-ontology/ontology/arleko.ttl>. HTML documentation: <https://ar-leko.github.io/ar-leko-ontology/>. Request the canonical IRI with `Accept: text/turtle`, `application/ld+json`, `application/rdf+xml` or `application/n-triples` to receive that serialization through a `303` redirect.
 
-The current Turtle file parses with RDFLib: **2,017 triples, 12 named classes, 76 object properties, 50 datatype properties and 113 SKOS concepts**. SHACL validation is implemented in `shapes/arleko-shapes.ttl` and was run with pySHACL, without OWL inference. The ontology file alone conforms, and so does `tests/data/valido.ttl`. The suite `tests/test_shapes.py` has 29 tests and passed.
+The current Turtle file parses with RDFLib: **2,016 triples, 12 named classes, 76 object properties, 50 datatype properties and 113 SKOS concepts**. SHACL validation is implemented in `shapes/arleko-shapes.ttl` and was run with pySHACL, without OWL inference. The ontology file alone conforms, and so does `tests/data/valido.ttl`. The suite `tests/test_shapes.py` has 29 tests and passed. The ontology was also validated with [OOPS!](https://oops.linkeddata.es/); after fixing the multiple-domain axiom on `arleko:materia`, no critical pitfalls remain.
 
 ## Resumo em português
 
@@ -305,4 +307,4 @@ A principal mudança de modelagem da versão 1.3.0 separa o estado jurídico em 
 
 IRI canônico: <https://w3id.org/arleko>. IRI da versão: <https://w3id.org/arleko/1.3.0>. Prefixos: `arleko:` = `https://w3id.org/arleko#`, `arlekov:` = `https://w3id.org/arleko/vocab#`. Turtle vigente: <https://ar-leko.github.io/ar-leko-ontology/ontology/arleko.ttl>. Documentação HTML: <https://ar-leko.github.io/ar-leko-ontology/>. Resumo para modelos: <https://ar-leko.github.io/ar-leko-ontology/llms.txt>. Um pedido ao IRI canônico com `Accept: text/turtle`, `application/ld+json`, `application/rdf+xml` ou `application/n-triples` recebe essa serialização por um redirecionamento `303`.
 
-O Turtle vigente foi analisado com RDFLib: **2.017 triplas, 12 classes, 76 propriedades de objeto, 50 propriedades de dados e 113 conceitos SKOS**. A validação SHACL está implementada em `shapes/arleko-shapes.ttl` e foi executada com pySHACL, sem inferência OWL. O arquivo da ontologia, sozinho, está conforme, tal como `tests/data/valido.ttl`. A suíte `tests/test_shapes.py` tem 29 testes e passou.
+O Turtle vigente foi analisado com RDFLib: **2.016 triplas, 12 classes, 76 propriedades de objeto, 50 propriedades de dados e 113 conceitos SKOS**. A validação SHACL está implementada em `shapes/arleko-shapes.ttl` e foi executada com pySHACL, sem inferência OWL. O arquivo da ontologia, sozinho, está conforme, tal como `tests/data/valido.ttl`. A suíte `tests/test_shapes.py` tem 29 testes e passou. A ontologia também foi validada com [OOPS!](https://oops.linkeddata.es/); após corrigir o domínio múltiplo de `arleko:materia`, não restam pitfalls críticos.

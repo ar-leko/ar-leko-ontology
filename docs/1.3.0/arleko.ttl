@@ -32,8 +32,26 @@
     dcterms:description "Ontologia OWL 2 do sistema jurídico argentino na sua dimensão normativa. Relaciona as leis e as demais normas com a sua estrutura, as suas versões, as suas modificações, as suas referências, os órgãos que as editam e a jurisdição e o território em que se situam. É um esquema da web semântica para construir grafos de conhecimento sobre leis e alimentar com eles sistemas de geração aumentada por recuperação (RAG)."@pt ;
     dcterms:created "2026-11-20"^^xsd:date ;
     dcterms:modified "2026-11-20"^^xsd:date ;
+    rdfs:label "AR-LEKO"@es ;
+    rdfs:label "AR-LEKO"@en ;
+    rdfs:label "AR-LEKO"@pt ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
     dcterms:creator <https://github.com/ar-leko> ;
+    dcterms:language <http://id.loc.gov/vocabulary/iso639-1/es> ,
+                    <http://id.loc.gov/vocabulary/iso639-1/en> ,
+                    <http://id.loc.gov/vocabulary/iso639-1/pt> ;
+    dcterms:subject "sistema jurídico argentino"@es ;
+    dcterms:subject "leyes argentinas"@es ;
+    dcterms:subject "normas jurídicas argentinas"@es ;
+    dcterms:subject "Argentine legal system"@en ;
+    dcterms:subject "Argentine laws"@en ;
+    dcterms:subject "Argentine legislation"@en ;
+    dcterms:subject "sistema jurídico argentino"@pt ;
+    dcterms:subject "leis argentinas"@pt ;
+    dcterms:subject "normas jurídicas argentinas"@pt ;
+    rdfs:seeAlso <https://ar-leko.github.io/ar-leko-ontology/> ,
+                 <https://ar-leko.github.io/ar-leko-ontology/llms.txt> ,
+                 <https://github.com/ar-leko/ar-leko-ontology> ;
     vann:preferredNamespacePrefix "arleko" ;
     vann:preferredNamespaceUri "https://w3id.org/arleko#" ;
     rdfs:comment """AR-LEKO es una ontología OWL 2 del sistema jurídico argentino, en su dimensión normativa.
@@ -421,7 +439,7 @@ arleko:tipoNivel a owl:ObjectProperty, owl:FunctionalProperty ;
 
 arleko:materia a owl:ObjectProperty ;
     rdfs:subPropertyOf eli:is_about ;
-    rdfs:domain arleko:ObraJuridica, arleko:UnidadNormativa ;
+    rdfs:domain arleko:ObraJuridica ;
     rdfs:range skos:Concept ;
     rdfs:label "materia"@es ; rdfs:label "subject matter"@en ; rdfs:label "matéria"@pt .
 

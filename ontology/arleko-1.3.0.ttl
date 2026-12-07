@@ -439,7 +439,7 @@ arleko:tipoNivel a owl:ObjectProperty, owl:FunctionalProperty ;
 
 arleko:materia a owl:ObjectProperty ;
     rdfs:subPropertyOf eli:is_about ;
-    rdfs:domain arleko:ObraJuridica, arleko:UnidadNormativa ;
+    rdfs:domain arleko:ObraJuridica ;
     rdfs:range skos:Concept ;
     rdfs:label "materia"@es ; rdfs:label "subject matter"@en ; rdfs:label "matéria"@pt .
 
