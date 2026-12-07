@@ -297,7 +297,7 @@ The main modeling improvement in version 1.3.0 is the separation of legal status
 
 Canonical IRI: <https://w3id.org/arleko>. Version IRI: <https://w3id.org/arleko/1.3.0>. Prefixes: `arleko:` = `https://w3id.org/arleko#`, `arlekov:` = `https://w3id.org/arleko/vocab#`. Current Turtle: <https://ar-leko.github.io/ar-leko-ontology/ontology/arleko.ttl>. HTML documentation: <https://ar-leko.github.io/ar-leko-ontology/>. Request the canonical IRI with `Accept: text/turtle`, `application/ld+json`, `application/rdf+xml` or `application/n-triples` to receive that serialization through a `303` redirect.
 
-The current Turtle file parses with RDFLib: **2,016 triples, 12 named classes, 76 object properties, 50 datatype properties and 113 SKOS concepts**. SHACL validation is implemented in `shapes/arleko-shapes.ttl` and was run with pySHACL, without OWL inference. The ontology file alone conforms, and so does `tests/data/valido.ttl`. The suite `tests/test_shapes.py` has 29 tests and passed. The ontology was also validated with [OOPS!](https://oops.linkeddata.es/); after fixing the multiple-domain axiom on `arleko:materia`, no critical pitfalls remain.
+The current Turtle file parses with RDFLib: **2,016 triples, 12 named classes, 76 object properties, 50 datatype properties and 113 SKOS concepts**. SHACL validation is implemented in `shapes/arleko-shapes.ttl` and was run with pySHACL, without OWL inference. The ontology file alone conforms, and so does `tests/data/valido.ttl`. The suite `tests/test_shapes.py` has 29 tests and passed. The ontology was also validated with [OOPS!](https://oops.linkeddata.es/) and [w3](https://www.w3.org/)
 
 ## Resumo em português
 
